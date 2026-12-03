@@ -5,26 +5,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v4
-    
     - name: set up JDK 17
       uses: actions/setup-java@v4
       with:
         java-version: '17'
         distribution: 'temurin'
-
     - name: Install Android SDK
       run: |
         echo "y" | sudo /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager "platforms;android-33" "build-tools;33.0.2"
-
-    - name: Grant execute permission for gradlew
+    - name: Build with Gradle
       run: |
         echo "#!/bin/sh" > gradlew
         echo "exec gradle \"\$@\"" >> gradlew
         chmod +x gradlew
-
-    - name: Build with Gradle
-      run: ./gradlew assembleDebug
-
+        ./gradlew assembleDebug
     - name: Upload APK
       uses: actions/upload-artifact@v4
       with:
